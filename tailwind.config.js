@@ -3,8 +3,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        espresso: { 800: '#2a211a', 900: '#1a1410', 950: '#120e0b' },
-        gold: { 300: '#ecd27a', 400: '#d4af37', 500: '#b38e22' },
+        espresso: { 800: '#eee9e8', 900: '#ffffff', 950: '#f7f5f4' },
+        gold: { 300: '#6f1515', 400: '#6f1515', 500: '#8a3a3a' },
+        amber: { 50: '#1f1a1a', 100: '#4a3f3f' },
       },
     },
   },

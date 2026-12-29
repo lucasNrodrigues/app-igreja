@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom';
-import { Home, BookOpen, User, Music, MapPin, CalendarDays } from 'lucide-react';
+import { Home, BookOpen, User, Music, MapPin, CalendarDays, PlayCircle } from 'lucide-react';
 import { Eventos } from './pages/Eventos';
+import { Sermoes } from './pages/Sermoes';
 import { Biblia } from './pages/Biblia';
 import { Conta } from './pages/Conta';
 import './index.css';
@@ -25,6 +26,7 @@ function Inicio() {
      <div className="grid grid-cols-2 gap-4 px-4">
         <Link to="/biblia" className={cartao}><BookOpen className={icone} />Bíblia</Link>
         <Link to="/eventos" className={cartao}><CalendarDays className={icone} />Eventos</Link>
+        <Link to="/sermoes" className={cartao}><PlayCircle className={icone} />Sermões</Link>
         <a href="https://casa-de-adoracao-ead.vercel.app" className={cartao}>
           <Music className={icone} />Escola de Música
         </a>
@@ -53,6 +55,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/biblia" element={<Biblia />} />
           <Route path="/conta" element={<Conta />} />
           <Route path="/eventos" element={<Eventos />} />
+          <Route path="/sermoes" element={<Sermoes />} />
         </Routes>
       </main>
 

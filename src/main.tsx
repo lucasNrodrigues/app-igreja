@@ -1,7 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom';
-import { Home, BookOpen, User, Music, MapPin } from 'lucide-react';
+import { Home, BookOpen, User, Music, MapPin, CalendarDays } from 'lucide-react';
+import { Eventos } from './pages/Eventos';
 import { Biblia } from './pages/Biblia';
 import { Conta } from './pages/Conta';
 import './index.css';
@@ -21,9 +22,9 @@ function Inicio() {
         <p className="text-sm opacity-80">Reino de Sacerdotes</p>
       </header>
 
-      <div className="grid grid-cols-2 gap-4 px-4">
+     <div className="grid grid-cols-2 gap-4 px-4">
         <Link to="/biblia" className={cartao}><BookOpen className={icone} />Bíblia</Link>
-        <Link to="/conta" className={cartao}><User className={icone} />Minha conta</Link>
+        <Link to="/eventos" className={cartao}><CalendarDays className={icone} />Eventos</Link>
         <a href="https://casa-de-adoracao-ead.vercel.app" className={cartao}>
           <Music className={icone} />Escola de Música
         </a>
@@ -36,10 +37,10 @@ function Inicio() {
     </section>
   );
 }
-
 const abas = [
   { to: '/', nome: 'Início', Icone: Home },
   { to: '/biblia', nome: 'Bíblia', Icone: BookOpen },
+  { to: '/eventos', nome: 'Eventos', Icone: CalendarDays },
   { to: '/conta', nome: 'Conta', Icone: User },
 ];
 
@@ -51,11 +52,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/" element={<Inicio />} />
           <Route path="/biblia" element={<Biblia />} />
           <Route path="/conta" element={<Conta />} />
+          <Route path="/eventos" element={<Eventos />} />
         </Routes>
       </main>
 
       <nav className="fixed bottom-0 inset-x-0 bg-espresso-900 border-t border-gold-500/15 pb-[env(safe-area-inset-bottom)]">
-        <div className="max-w-md mx-auto grid grid-cols-3">
+        <div className="max-w-md mx-auto grid grid-cols-4">
           {abas.map(({ to, nome, Icone }) => (
             <NavLink key={to} to={to} end
               className={({ isActive }) =>

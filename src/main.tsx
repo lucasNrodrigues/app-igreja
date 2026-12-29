@@ -1,11 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom';
-import { Home, BookOpen, User, Music, MapPin, CalendarDays, PlayCircle } from 'lucide-react';
+import { Home, BookOpen, User, Music, MapPin, CalendarDays, PlayCircle, HeartHandshake, BookMarked } from 'lucide-react';
 import { Eventos } from './pages/Eventos';
 import { Sermoes } from './pages/Sermoes';
+import { Pedidos } from './pages/Pedidos';
 import { Biblia } from './pages/Biblia';
 import { Conta } from './pages/Conta';
+import { Planos } from './pages/Planos';
 import './index.css';
 
 const ENDERECO = 'Rua Pedro Simplício, José da Penha - RN';
@@ -27,10 +29,12 @@ function Inicio() {
         <Link to="/biblia" className={cartao}><BookOpen className={icone} />Bíblia</Link>
         <Link to="/eventos" className={cartao}><CalendarDays className={icone} />Eventos</Link>
         <Link to="/sermoes" className={cartao}><PlayCircle className={icone} />Sermões</Link>
+        <Link to="/pedidos" className={cartao}><HeartHandshake className={icone} />Pedidos de oração</Link>
+        <Link to="/planos" className={cartao}><BookMarked className={icone} />Planos de leitura</Link>
         <a href="https://casa-de-adoracao-ead.vercel.app" className={cartao}>
           <Music className={icone} />Escola de Música
         </a>
-        <a href={MAPA} target="_blank" rel="noreferrer" className={cartao}>
+        <a href={MAPA} target="_blank" rel="noreferrer" className={`${cartao} col-span-2`}>
           <MapPin className={icone} />Como chegar
         </a>
       </div>
@@ -56,6 +60,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/conta" element={<Conta />} />
           <Route path="/eventos" element={<Eventos />} />
           <Route path="/sermoes" element={<Sermoes />} />
+          <Route path="/pedidos" element={<Pedidos />} />
+          <Route path="/planos" element={<Planos />} />
         </Routes>
       </main>
 

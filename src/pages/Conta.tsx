@@ -2,30 +2,23 @@ import { useState, useEffect, FormEvent } from 'react';
 import { LogOut, Users } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-interface Perfil { id: string; nome: string; papel: string }
+interface Perfil { id: string; nome: string; papel: string; origem: string }
 
-const papeis: Record<string, string> = { membro: 'Membro', lider: 'Líder', admin: 'Administrador' };
-const campo =
-  'w-full bg-espresso-950 border border-gold-500/20 rounded-2xl px-4 py-3 focus:outline-none focus:border-gold-400';
-const botao = 'w-full bg-gold-400 text-white font-bold rounded-2xl py-3 active:scale-95 transition';
-
-function Avatar({ nome, grande }: { nome: string; grande?: boolean }) {
-  return (
-    <div
-      className={`shrink-0 rounded-full flex items-center justify-center font-bold uppercase ${
-        grande ? 'w-24 h-24 text-4xl bg-white text-gold-400' : 'w-10 h-10 bg-gold-400 text-white'
-      }`}
-    >
-      {nome.charAt(0) || '?'}
-    </div>
-  );
-}
+const papeis: Record<string, string> = {
+  visitante: 'Visitante', membro: 'Membro', lider: 'Líder', admin: 'Administrador',
+};
+const origens: Record<string, string> = {
+  casa: 'Casa de Adoração', outra: 'De outra igreja',
+};
+const campo = 'w-full bg-espresso-950 border border-gold-500/20 rounded-2xl px-4 py-3';
+const botao = 'w-full bg-gold-400 text-white font-bold rounded-2xl py-3';
 
 export function Conta() {
   const [userId, setUserId] = useState<string | null>(null);
   const [perfis, setPerfis] = useState<Perfil[]>([]);
   const [criando, setCriando] = useState(false);
   const [nome, setNome] = useState('');
+  const [origem, setOrigem] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [msg, setMsg] = useState('');
@@ -50,7 +43,7 @@ export function Conta() {
     e.preventDefault();
     setMsg('');
     const { error } = criando
-      ? await supabase.auth.signUp({ email, password: senha, options: { data: { nome } } })
+      ? await supabase.auth.signUp({ email, password: senha, options: { data: { nome, origem } } })
       : await supabase.auth.signInWithPassword({ email, password: senha });
     if (error) return setMsg('Não foi possível. Confira os dados.');
     if (criando) setMsg('Conta criada! Confirme pelo link enviado ao seu e-mail.');
@@ -64,16 +57,23 @@ export function Conta() {
 
   if (!userId) {
     return (
-      <section className="px-5 py-10 space-y-6">
-        <div className="text-center">
-          <img src="/logo.png" alt="" className="w-28 mx-auto rounded-3xl shadow-md" />
-          <h1 className="text-2xl font-bold text-gold-300 mt-4">
-            {criando ? 'Criar conta' : 'Que bom ter você aqui'}
-          </h1>
-        </div>
+      <section className="px-5 py-10 space-y-5">
+        <img src="/logo.png" alt="Casa de Adoração" className="w-28 mx-auto rounded-3xl shadow-md" />
         <form onSubmit={enviar} className="bg-espresso-900 rounded-3xl shadow-md p-5 space-y-3">
           {criando && (
-            <input required placeholder="Nome" value={nome} onChange={(e) => setNome(e.target.value)} className={campo} />
+            <>
+              <input required placeholder="Nome" value={nome}
+                onChange={(e) => setNome(e.target.value)} className={campo} />
+              <select required aria-label="De qual igreja você é" value={origem}
+                onChange={(e) => setOrigem(e.target.value)} className={campo}>
+                <option value="">De qual igreja você é?</option>
+                <option value="casa">Sou da Casa de Adoração</option>
+                <option value="outra">Sou visitante de outra igreja</option>
+              </select>
+              <p className="text-xs text-amber-100">
+                Seu nome e essa informação serão vistos pelos administradores do app.
+              </p>
+            </>
           )}
           <input required type="email" placeholder="E-mail" value={email}
             onChange={(e) => setEmail(e.target.value)} className={campo} />
@@ -82,7 +82,8 @@ export function Conta() {
           <button className={botao}>{criando ? 'Cadastrar' : 'Entrar'}</button>
           {msg && <p className="text-sm text-center text-gold-300">{msg}</p>}
         </form>
-        <button type="button" onClick={() => setCriando(!criando)} className="w-full text-gold-300 text-sm font-semibold">
+        <button type="button" onClick={() => setCriando(!criando)}
+          className="w-full text-gold-300 text-sm font-semibold">
           {criando ? 'Já tenho conta' : 'Quero me cadastrar'}
         </button>
       </section>
@@ -93,22 +94,26 @@ export function Conta() {
 
   return (
     <section className="space-y-5">
-      <header className="bg-gradient-to-br from-gold-400 to-gold-500 text-white rounded-b-[2rem] px-6 py-8 flex flex-col items-center gap-3 text-center">
-        <Avatar nome={eu?.nome ?? ''} grande />
-        <h1 className="text-2xl font-bold break-words max-w-full">{eu?.nome}</h1>
-        {eu && <span className="bg-white/20 rounded-full px-4 py-1 text-sm">{papeis[eu.papel]}</span>}
+      <header className="bg-gradient-to-br from-gold-400 to-gold-500 text-white rounded-b-[2rem] px-6 py-8 text-center space-y-2">
+        <div className="w-24 h-24 mx-auto rounded-full bg-white text-gold-400 text-4xl font-bold uppercase flex items-center justify-center">
+          {eu?.nome.charAt(0)}
+        </div>
+        <h1 className="text-2xl font-bold break-words">{eu?.nome}</h1>
+        {eu && <p className="text-sm">{origens[eu.origem]} • {papeis[eu.papel]}</p>}
       </header>
 
       <div className="px-4 space-y-4">
         {eu?.papel === 'admin' && (
           <div className="bg-espresso-900 rounded-3xl shadow-md p-4">
             <h2 className="flex items-center gap-2 font-bold text-gold-300 mb-2">
-              <Users className="w-5 h-5" /> Membros ({perfis.length})
+              <Users className="w-5 h-5" /> Cadastros ({perfis.length})
             </h2>
             {perfis.map((p) => (
               <div key={p.id} className="flex items-center gap-3 py-3 border-t border-gold-500/10">
-                <Avatar nome={p.nome} />
-                <span className="flex-1 min-w-0 truncate font-medium">{p.nome}</span>
+                <div className="flex-1 min-w-0">
+                  <p className="truncate font-medium">{p.nome}</p>
+                  <p className="text-xs text-amber-100">{origens[p.origem]}</p>
+                </div>
                 <select aria-label={`Papel de ${p.nome}`} value={p.papel} disabled={p.id === userId}
                   onChange={(e) => mudarPapel(p.id, e.target.value)}
                   className="bg-espresso-800 rounded-xl px-2 py-1.5 text-sm">
@@ -120,9 +125,7 @@ export function Conta() {
             ))}
           </div>
         )}
-
         {msg && <p className="text-sm text-center text-gold-300">{msg}</p>}
-
         <button type="button" onClick={() => supabase.auth.signOut()}
           className="w-full flex items-center justify-center gap-2 border-2 border-gold-400 text-gold-400 font-bold rounded-2xl py-3">
           <LogOut className="w-4 h-4" /> Sair da conta
